@@ -1,27 +1,21 @@
-
 /* ================================= */
-/* HERO */
+/* HERO SECTION */
 /* ================================= */
 
 .hero {
-  --cream: #ede4dd;
-  --accent: #ff1a0a;
-  --black: #000000;
-  --dark-text: #292521;
-
   position: relative;
   isolation: isolate;
 
   width: 100%;
-  height: 100svh;
-  min-height: 650px;
+  height: calc(100svh - 72px);
+  min-height: 680px;
+  max-height: 960px;
 
   overflow: hidden;
 
-  background: var(--cream);
-  color: var(--accent);
+  background: #ECEAE7;
+  color: #000000;
 }
-
 
 /* ================================= */
 /* LEFT CONTENT */
@@ -29,29 +23,33 @@
 
 .copy {
   position: absolute;
-
-  z-index: 4;
+  z-index: 30;
 
   top: 48%;
-  left: 6vw;
+  left: clamp(32px, 6vw, 92px);
 
-  width: 49%;
-  max-width: 680px;
+  width: clamp(380px, 46vw, 620px);
+  max-width: 100%;
 
   transform: translateY(-50%);
-
-  padding-bottom: 35px;
 }
 
 .kicker {
   margin: 0 0 24px;
 
-  color: var(--accent);
+  color: #111111;
 
-  font-size: 11px;
-  font-weight: 800;
-
-  letter-spacing: 0.16em;
+  font-family:
+    "Didot",
+    "Bodoni MT",
+    "Cinzel",
+    "Times New Roman",
+    "Baskerville",
+    "Playfair Display",
+    serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
 }
 
@@ -59,24 +57,22 @@
   display: flex;
   flex-direction: column;
 
-  width: max-content;
-  max-width: 100%;
-
   margin: 0;
 
   font-family:
-    Arial,
-    Helvetica,
-    "Helvetica Neue",
+    "Impact",
+    "Bebas Neue",
+    "Anton",
+    "Arial Narrow",
+    "Haettenschweiler",
+    sans-serif-condensed,
     sans-serif;
-
-  font-size: clamp(4rem, 7.2vw, 7.5rem);
+  font-size: clamp(4.4rem, 8.4vw, 8.8rem);
   font-weight: 900;
-
-  line-height: 0.86;
-  letter-spacing: -0.025em;
-
+  line-height: 0.88;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
+  color: #000000;
 }
 
 .headline span {
@@ -85,485 +81,351 @@
 }
 
 .description {
-  margin: 27px 0 0;
+  margin: 28px 0 34px;
 
-  color: var(--dark-text);
+  color: #222222;
 
-  font-size: 13px;
-  font-weight: 600;
-
-  line-height: 1.65;
-  letter-spacing: 0.015em;
+  font-family:
+    "Georgia",
+    "Baskerville",
+    "Times New Roman",
+    "Playfair Display",
+    serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.45vw, 1.38rem);
+  font-weight: 400;
+  line-height: 1.45;
 }
 
-
 /* ================================= */
-/* CTA */
+/* CTA BUTTON */
 /* ================================= */
 
 .actions {
   display: flex;
   align-items: center;
-
-  margin-top: 30px;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 12px;
 
-  gap: 36px;
+  background: #000000;
+  color: #ffffff;
 
-  min-height: 50px;
-  padding: 0 20px;
+  padding: 16px 32px;
 
-  background: var(--black);
-  color: var(--cream);
-
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
   font-size: 11px;
-  font-weight: 800;
-
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   text-decoration: none;
 
+  border-radius: 0;
+
   transition:
-    background 250ms ease,
-    color 250ms ease;
+    background-color 200ms ease,
+    transform 200ms ease;
 }
 
 .cta:hover {
-  background: var(--accent);
-  color: var(--black);
+  background: #262626;
 }
 
 .ctaArrow {
-  font-size: 17px;
+  font-size: 14px;
   line-height: 1;
 }
 
-.cta:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 5px;
-}
-
-
 /* ================================= */
-/* MODEL */
+/* SLANTED TICKER (BOTTOM LEFT) */
 /* ================================= */
 
-.model {
+.tiltedBanner {
   position: absolute;
+  bottom: 30px;
+  left: -20px;
+  z-index: 10;
 
-  z-index: 3;
+  width: clamp(480px, 56vw, 760px);
+  height: 46px;
 
-  right: clamp(32px, 6vw, 105px);
-  bottom: 0;
+  background: #000000;
+  color: #ffffff;
 
-  /*
-    86% instead of the previous 92%.
-    This scales the model down by approximately 6.5%
-    while allowing the chair to sit lower.
-  */
-
-  width: min(59vw, 760px);
-  height: 86%;
-
-  pointer-events: none;
-}
-
-.modelImage {
-  object-fit: contain;
-  object-position: right bottom;
-}
-
-
-/* ================================= */
-/* FLOOR SHADOW */
-/* ================================= */
-
-.floorShadow {
-  position: absolute;
-
-  z-index: 4;
-
-  right: clamp(60px, 10vw, 180px);
-  bottom: 84px;
-
-  width: min(38vw, 480px);
-  height: 22px;
-
-  border-radius: 50%;
-
-  background: rgba(0, 0, 0, 0.22);
-
-  filter: blur(16px);
-  pointer-events: none;
-}
-
-
-/* ================================= */
-/* SECONDARY RED TICKER */
-/* ================================= */
-
-.tickerUnderlay {
-  position: absolute;
-
-  z-index: 4;
-
-  left: 50%;
-  bottom: 84px;
-
-  display: flex;
-  align-items: center;
-
-  width: 112%;
-  height: 48px;
+  transform: rotate(-3.5deg);
+  transform-origin: left bottom;
 
   overflow: hidden;
 
-  background: var(--accent);
-  color: var(--cream);
-
-  transform: translateX(-50%) rotate(3deg);
-}
-
-.tickerUnderlayTrack {
   display: flex;
   align-items: center;
-
-  width: max-content;
-
-  animation: marqueeReverse 27s linear infinite;
-}
-
-.tickerUnderlayGroup {
-  display: flex;
-  align-items: center;
-
-  flex-shrink: 0;
-
-  gap: 38px;
-  padding-right: 38px;
-}
-
-.underlayItem {
-  display: inline-flex;
-  align-items: center;
-
-  gap: 38px;
-
   white-space: nowrap;
-
-  font-size: 10px;
-  font-weight: 800;
-
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.underlayStar {
-  font-size: 16px;
-  line-height: 1;
-}
-
-
-/* ================================= */
-/* MAIN BLACK TICKER */
-/* ================================= */
-
-.ticker {
-  position: absolute;
-
-  z-index: 6;
-
-  left: 50%;
-  bottom: 74px;
-
-  display: flex;
-  align-items: center;
-
-  width: 110%;
-  height: 55px;
-
-  overflow: hidden;
-
-  background: var(--black);
-  color: var(--cream);
-
-  transform: translateX(-50%) rotate(-3deg);
+  pointer-events: none;
 }
 
 .tickerTrack {
   display: flex;
-  align-items: center;
-
   width: max-content;
+  animation: marquee 24s linear infinite;
+  will-change: transform;
+}
 
-  animation: marquee 32s linear infinite;
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .tickerGroup {
   display: flex;
   align-items: center;
-
-  flex-shrink: 0;
-
-  gap: 48px;
-  padding-right: 48px;
+  gap: 18px;
+  padding-right: 18px;
 }
 
 .tickerItem {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  gap: 18px;
 
-  gap: 48px;
-
-  white-space: nowrap;
-
-  font-size: 13px;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 12px;
   font-weight: 800;
-
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #ffffff;
 }
 
-.tickerStar {
-  color: var(--accent);
-
-  font-size: 19px;
-  line-height: 1;
+.star {
+  font-size: 13px;
+  opacity: 0.9;
 }
 
-
 /* ================================= */
-/* MARQUEE ANIMATIONS */
-/* ================================= */
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marqueeReverse {
-  from {
-    transform: translateX(-50%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-
-/* ================================= */
-/* ACCESSIBILITY */
+/* IMAGERY COMPOSITION (RIGHT) */
 /* ================================= */
 
-.srOnly {
+.visuals {
   position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
 
-  width: 1px;
-  height: 1px;
+  width: 58%;
+  pointer-events: none;
 
-  padding: 0;
-  margin: -1px;
+  z-index: 15;
+}
+
+/* WOMAN ARCH (BACKGROUND / RIGHT) */
+.womanArch {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: clamp(340px, 36vw, 530px);
+  height: 89%;
+
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
 
   overflow: hidden;
 
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-
-  border: 0;
+  background: #d4d0cc;
+  z-index: 12;
 }
 
+/* CIRCULAR BADGE */
+.badge {
+  position: absolute;
+  z-index: 25;
+  pointer-events: auto;
+
+  right: clamp(280px, 30.5vw, 450px);
+  top: clamp(90px, 14.5vh, 150px);
+
+  width: clamp(96px, 9vw, 114px);
+  height: clamp(96px, 9vw, 114px);
+
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+
+  transition: transform 250ms ease;
+  cursor: pointer;
+}
+
+.badge:hover {
+  transform: scale(1.07);
+}
+
+.badgeText {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: clamp(10.5px, 0.88vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+/* MAN ARCH (FOREGROUND / CENTER-RIGHT) */
+.manArch {
+  position: absolute;
+  bottom: 0;
+  right: clamp(170px, 19.5vw, 290px);
+
+  width: clamp(200px, 20.5vw, 285px);
+  height: 59%;
+
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+
+  border: 4.5px solid #ffffff;
+  border-bottom: none;
+
+  overflow: hidden;
+
+  background: #d4d0cc;
+  z-index: 20;
+}
+
+.archImage {
+  object-fit: cover;
+  object-position: center top;
+}
 
 /* ================================= */
-/* TABLET */
+/* RESPONSIVE DESIGN */
 /* ================================= */
 
 @media (max-width: 1023px) {
+  .hero {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 40px;
+  }
+
   .copy {
-    left: 4.5vw;
-    width: 53%;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    padding: 32px 28px 20px;
   }
 
   .headline {
-    font-size: clamp(3.7rem, 7vw, 6.2rem);
+    font-size: clamp(3.6rem, 10vw, 5.5rem);
   }
 
-  .model {
-    right: 4.5vw;
-    width: 56vw;
-    height: 85%;
+  .visuals {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    margin-top: 20px;
   }
 
-  .ticker {
-    height: 50px;
+  .womanArch {
+    width: clamp(280px, 46vw, 380px);
+    height: 95%;
   }
 
-  .tickerItem {
-    font-size: 11px;
+  .manArch {
+    right: clamp(140px, 24vw, 220px);
+    width: clamp(170px, 26vw, 220px);
+    height: 64%;
+  }
+
+  .badge {
+    right: clamp(240px, 38vw, 320px);
+    top: 70px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .tiltedBanner {
+    width: 100%;
+    left: 0;
+    bottom: 15px;
+    transform: rotate(-2.5deg);
   }
 }
 
-
-/* ================================= */
-/* MOBILE */
-/* ================================= */
-
-@media (max-width: 767px) {
-  .hero {
-    height: 100svh;
-    min-height: 680px;
-  }
-
+@media (max-width: 640px) {
   .copy {
-    top: 11%;
-    left: 5vw;
-
-    width: 90%;
-    max-width: none;
-
-    padding-bottom: 0;
-    transform: none;
+    padding: 24px 20px 16px;
   }
 
   .kicker {
-    margin-bottom: 18px;
-    font-size: 9px;
-  }
-
-  .headline {
-    font-size: clamp(3.1rem, 10.8vw, 4.7rem);
-    line-height: 0.88;
-    letter-spacing: -0.035em;
-  }
-
-  .description {
-    margin-top: 16px;
-
     font-size: 11px;
-    line-height: 1.5;
+    letter-spacing: 0.22em;
+    margin-bottom: 18px;
   }
 
-  .actions {
-    margin-top: 19px;
-  }
-
-  .cta {
-    min-height: 43px;
-
-    gap: 20px;
-    padding: 0 14px;
-
-    font-size: 9px;
-  }
-
-  .ctaArrow {
-    font-size: 14px;
-  }
-
-  .model {
-    right: 3vw;
-    bottom: 0;
-
-    width: 88%;
-    height: 62%;
-  }
-
-  .modelImage {
-    object-position: right bottom;
-  }
-
-  .floorShadow {
-    right: 5vw;
-    bottom: 71px;
-
-    width: 75%;
-    height: 17px;
-
-    filter: blur(13px);
-  }
-
-  .tickerUnderlay {
-    bottom: 78px;
-
-    width: 115%;
-    height: 40px;
-  }
-
-  .tickerUnderlayGroup {
-    gap: 24px;
-    padding-right: 24px;
-  }
-
-  .underlayItem {
-    gap: 24px;
-    font-size: 8px;
-  }
-
-  .ticker {
-    bottom: 68px;
-
-    width: 115%;
-    height: 43px;
-  }
-
-  .tickerGroup {
-    gap: 25px;
-    padding-right: 25px;
-  }
-
-  .tickerItem {
-    gap: 25px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-  }
-
-  .tickerStar {
-    font-size: 14px;
-  }
-}
-
-
-/* ================================= */
-/* SMALL MOBILE */
-/* ================================= */
-
-@media (max-width: 380px) {
   .headline {
-    font-size: 10.5vw;
+    font-size: clamp(3rem, 14vw, 4.2rem);
   }
 
   .description {
-    font-size: 10px;
+    font-size: 1.1rem;
+    margin: 20px 0 26px;
   }
 
-  .cta {
-    gap: 14px;
-    padding-inline: 11px;
-  }
-}
-
-
-/* ================================= */
-/* REDUCED MOTION */
-/* ================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .tickerTrack,
-  .tickerUnderlayTrack {
-    animation: none;
+  .visuals {
+    height: 420px;
   }
 
-  .cta {
-    transition: none;
+  .womanArch {
+    width: 240px;
+    height: 92%;
+  }
+
+  .manArch {
+    right: 110px;
+    width: 150px;
+    height: 60%;
+    border-width: 3.5px;
+  }
+
+  .badge {
+    right: 180px;
+    top: 50px;
+    width: 78px;
+    height: 78px;
+  }
+
+  .badgeText {
+    font-size: 9px;
   }
 }

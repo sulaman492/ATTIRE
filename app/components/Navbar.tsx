@@ -1,7 +1,5 @@
-
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import TransitionLink from "./TransitionLink";
 
@@ -9,27 +7,11 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const iconButton =
-    "flex h-10 w-10 shrink-0 items-center justify-center rounded-full " +
-    "border border-black/5 bg-white/90 text-[#ff1a0a] " +
-    "transition-colors duration-200 hover:bg-white";
-
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#E6DDD5] text-[#ff1a0a]">
-      <div className="relative grid h-[68px] grid-cols-[1fr_auto_1fr] items-center sm:h-[76px]">
-        {/* Decorative vertical dividers */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-[13%] hidden border-l border-dashed border-black/[0.08] sm:block"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-[18%] hidden border-l border-dashed border-black/[0.08] sm:block"
-        />
-
-        {/* LEFT: Hamburger */}
-        <div className="flex h-full items-center px-4 sm:px-8">
+    <nav className="sticky top-0 z-50 w-full bg-[#ECEAE7] text-black">
+      <div className="relative flex h-[64px] sm:h-[72px] items-center justify-between px-6 sm:px-12">
+        {/* LEFT: Hamburger Button */}
+        <div className="flex items-center">
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -38,58 +20,43 @@ export default function Navbar() {
               setMenuOpen(!menuOpen);
               setSearchOpen(false);
             }}
-            className={iconButton}
+            className="flex flex-col justify-center items-start gap-[5px] p-2 -ml-2 text-black transition-opacity hover:opacity-70 focus:outline-none cursor-pointer"
           >
             {menuOpen ? (
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
-                className="h-5 w-5"
+                className="h-6 w-6"
                 aria-hidden="true"
               >
                 <path
                   d="M6 6L18 18M18 6L6 18"
                   stroke="currentColor"
-                  strokeWidth="1.6"
+                  strokeWidth="1.8"
                   strokeLinecap="round"
                 />
               </svg>
             ) : (
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                className="h-5 w-5"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 7H19M5 12H19M5 17H19"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <>
+                <span className="w-[28px] h-[1.8px] bg-black block" />
+                <span className="w-[28px] h-[1.8px] bg-black block" />
+                <span className="w-[28px] h-[1.8px] bg-black block" />
+              </>
             )}
           </button>
         </div>
 
-        {/* CENTER: Logo */}
+        {/* CENTER: Typography Logo */}
         <TransitionLink
           href="/"
           aria-label="ATTIRE home"
-          className="relative z-10 flex items-center justify-center"
+          className="absolute left-1/2 -translate-x-1/2 text-[14px] sm:text-[15px] font-bold tracking-[0.22em] text-black uppercase transition-opacity hover:opacity-75 select-none"
         >
-          <Image
-            src="/logo/attire.png"
-            alt="ATTIRE"
-            width={120}
-            height={48}
-            priority
-            className="h-10 w-[90px] object-contain sm:w-[110px]"
-          />
+          ATTIRE
         </TransitionLink>
 
         {/* RIGHT: Search, Bag, Account */}
-        <div className="flex h-full items-center justify-end gap-1.5 px-3 sm:gap-2 sm:px-8">
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* Search */}
           <button
             type="button"
@@ -99,25 +66,25 @@ export default function Navbar() {
               setSearchOpen(!searchOpen);
               setMenuOpen(false);
             }}
-            className={iconButton}
+            className="p-1 text-black transition-opacity hover:opacity-70 focus:outline-none cursor-pointer"
           >
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="h-5 w-5"
+              className="h-[22px] w-[22px] sm:h-6 sm:w-6"
               aria-hidden="true"
             >
               <circle
-                cx="10.8"
-                cy="10.8"
-                r="6.5"
+                cx="11"
+                cy="11"
+                r="6.8"
                 stroke="currentColor"
-                strokeWidth="1.6"
+                strokeWidth="1.8"
               />
               <path
-                d="M15.6 15.6L20 20"
+                d="M16 16L21 21"
                 stroke="currentColor"
-                strokeWidth="1.6"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
             </svg>
@@ -127,24 +94,24 @@ export default function Navbar() {
           <TransitionLink
             href="/cart"
             aria-label="Shopping bag"
-            className={iconButton}
+            className="p-1 text-black transition-opacity hover:opacity-70 focus:outline-none"
           >
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="h-5 w-5"
+              className="h-[22px] w-[22px] sm:h-6 sm:w-6"
               aria-hidden="true"
             >
               <path
-                d="M5.5 8.5H18.5L19.5 19H4.5L5.5 8.5Z"
+                d="M5 8.5H19L20 20.5H4L5 8.5Z"
                 stroke="currentColor"
-                strokeWidth="1.5"
+                strokeWidth="1.8"
                 strokeLinejoin="round"
               />
               <path
-                d="M9 9V6.5A3 3 0 0 1 15 6.5V9"
+                d="M8.5 8.5V6.2A3.5 3.5 0 0 1 15.5 6.2V8.5"
                 stroke="currentColor"
-                strokeWidth="1.5"
+                strokeWidth="1.8"
                 strokeLinecap="round"
               />
             </svg>
@@ -154,36 +121,28 @@ export default function Navbar() {
           <TransitionLink
             href="/login"
             aria-label="Account"
-            className={iconButton}
+            className="p-1 text-black transition-opacity hover:opacity-70 focus:outline-none"
           >
             <svg
               viewBox="0 0 24 24"
-              fill="none"
-              className="h-5 w-5"
+              fill="currentColor"
+              className="h-[22px] w-[22px] sm:h-6 sm:w-6"
               aria-hidden="true"
             >
-              <circle
-                cx="12"
-                cy="8"
-                r="3.2"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
               <path
-                d="M5.5 19C5.5 15.8 8.4 13.8 12 13.8S18.5 15.8 18.5 19"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
+                fillRule="evenodd"
+                d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 6.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-6.2 11.8a8 8 0 0 1 12.4 0A7.96 7.96 0 0 1 12 20a7.96 7.96 0 0 1-6.2-1.7Z"
+                clipRule="evenodd"
               />
             </svg>
           </TransitionLink>
         </div>
       </div>
 
-      {/* Hamburger menu panel */}
+      {/* Hamburger Menu Panel */}
       {menuOpen && (
-        <div className="absolute left-4 top-full z-50 mt-2 w-64 border border-black/10 bg-[#E6DDD5] p-5 shadow-xl sm:left-8">
-          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-black/45">
+        <div className="absolute left-6 sm:left-12 top-full z-50 mt-2 w-72 border border-black/15 bg-[#ECEAE7] p-6 shadow-2xl backdrop-blur-md">
+          <p className="mb-4 text-xs font-semibold tracking-[0.2em] text-black/50 uppercase">
             EXPLORE ATTIRE
           </p>
 
@@ -197,7 +156,7 @@ export default function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-black/10 py-4 text-sm font-medium transition-colors hover:text-black"
+                className="border-b border-black/10 py-3.5 text-sm font-medium text-black transition-colors hover:text-black/60"
               >
                 {item.label}
               </a>
@@ -206,30 +165,30 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Search panel */}
+      {/* Search Panel */}
       {searchOpen && (
         <form
           action="/search"
           method="GET"
-          className="absolute right-3 top-full z-50 mt-2 flex w-[min(360px,calc(100vw-24px))] items-center gap-3 border border-black/10 bg-[#E6DDD5] p-4 shadow-xl sm:right-8"
+          className="absolute right-6 sm:right-12 top-full z-50 mt-2 flex w-[min(380px,calc(100vw-32px))] items-center gap-3 border border-black/15 bg-[#ECEAE7] p-4 shadow-2xl"
         >
           <svg
             viewBox="0 0 24 24"
             fill="none"
-            className="h-5 w-5 shrink-0"
+            className="h-5 w-5 shrink-0 text-black/60"
             aria-hidden="true"
           >
             <circle
-              cx="10.8"
-              cy="10.8"
-              r="6.5"
+              cx="11"
+              cy="11"
+              r="6.8"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.8"
             />
             <path
-              d="M15.6 15.6L20 20"
+              d="M16 16L21 21"
               stroke="currentColor"
-              strokeWidth="1.6"
+              strokeWidth="1.8"
               strokeLinecap="round"
             />
           </svg>
@@ -247,7 +206,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setSearchOpen(false)}
             aria-label="Close search"
-            className="text-lg text-black/60 hover:text-[#ff1a0a]"
+            className="text-lg text-black/60 hover:text-black cursor-pointer"
           >
             ×
           </button>

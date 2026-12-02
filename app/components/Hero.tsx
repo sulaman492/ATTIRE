@@ -1,29 +1,20 @@
-
 "use client";
 
 import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-
 import styles from "./Hero.module.css";
 
 gsap.registerPlugin(useGSAP);
 
-const categories = [
+const tickerItems = [
+  "JACKETS",
+  "SWEATSHIRTS",
   "JEANS",
   "T-SHIRTS",
   "HOODIES",
-  "JACKETS",
-  "SWEATSHIRTS",
   "EVERYDAY ESSENTIALS",
-];
-
-const secondaryItems = [
-  "NEW SEASON",
-  "ATTIRE",
-  "EVERYDAY STYLE",
-  "MADE TO STAND OUT",
 ];
 
 export default function Hero() {
@@ -39,60 +30,77 @@ export default function Hero() {
 
       timeline
         .from("[data-hero-kicker]", {
-          y: 15,
+          y: 20,
           autoAlpha: 0,
           duration: 0.6,
         })
         .from(
           "[data-hero-line]",
           {
-            y: 45,
+            y: 55,
             autoAlpha: 0,
             duration: 0.8,
-            stagger: 0.13,
+            stagger: 0.12,
           },
-          "-=0.25"
+          "-=0.3"
         )
         .from(
           "[data-hero-description]",
           {
-            y: 15,
+            y: 20,
             autoAlpha: 0,
-            duration: 0.55,
+            duration: 0.6,
           },
           "-=0.3"
         )
         .from(
           "[data-hero-actions]",
           {
-            y: 15,
+            y: 20,
             autoAlpha: 0,
-            duration: 0.55,
+            duration: 0.6,
           },
           "-=0.3"
         )
         .from(
-          "[data-hero-model]",
+          "[data-hero-woman]",
           {
-            y: 25,
+            y: 50,
             autoAlpha: 0,
-            scale: 0.97,
             duration: 1,
           },
-          "-=0.75"
+          "-=0.7"
+        )
+        .from(
+          "[data-hero-badge]",
+          {
+            scale: 0.6,
+            autoAlpha: 0,
+            duration: 0.6,
+            ease: "back.out(1.7)",
+          },
+          "-=0.45"
+        )
+        .from(
+          "[data-hero-man]",
+          {
+            y: 60,
+            autoAlpha: 0,
+            duration: 0.9,
+          },
+          "-=0.5"
         )
         .from(
           "[data-hero-ticker]",
           {
+            x: -60,
             autoAlpha: 0,
-            duration: 0.6,
+            duration: 0.7,
           },
-          "-=0.45"
+          "-=0.4"
         );
     },
-    {
-      scope: heroRef,
-    }
+    { scope: heroRef }
   );
 
   return (
@@ -102,128 +110,41 @@ export default function Hero() {
       aria-labelledby="hero-title"
     >
       {/* LEFT CONTENT */}
-
       <div className={styles.copy}>
-        <p
-          className={styles.kicker}
-          data-hero-kicker
-        >
-          ATTIRE — NEW COLLECTION
+        <p className={styles.kicker} data-hero-kicker>
+          NEW COLLECTION 2026
         </p>
 
-        <h1
-          id="hero-title"
-          className={styles.headline}
-        >
+        <h1 id="hero-title" className={styles.headline}>
           <span data-hero-line>MADE TO</span>
-          <span data-hero-line>STAND OUT.</span>
+          <span data-hero-line>STAND OUT</span>
         </h1>
 
-        <p
-          className={styles.description}
-          data-hero-description
-        >
+        <p className={styles.description} data-hero-description>
           Everyday essentials. Elevated style.
           <br />
           Find pieces that feel like you.
         </p>
 
-        <div
-          className={styles.actions}
-          data-hero-actions
-        >
-          <a
-            href="#shop"
-            className={styles.cta}
-          >
-            <span>Shop Collection</span>
-
-            <span
-              className={styles.ctaArrow}
-              aria-hidden="true"
-            >
+        <div className={styles.actions} data-hero-actions>
+          <a href="#shop" className={styles.cta}>
+            <span>SHOP COLLECTION</span>
+            <span className={styles.ctaArrow} aria-hidden="true">
               ↗
             </span>
           </a>
         </div>
       </div>
 
-      {/* MODEL */}
-
-      <div
-        className={styles.model}
-        data-hero-model
-        aria-hidden="true"
-      >
-        <Image
-          src="/heromodel.png"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 767px) 90vw, 60vw"
-          className={styles.modelImage}
-        />
-      </div>
-
-      {/* FLOOR SHADOW */}
-
-      <div
-        className={styles.floorShadow}
-        aria-hidden="true"
-      />
-
-      {/* RED BACKGROUND TICKER */}
-
-      <div
-        className={styles.tickerUnderlay}
-        data-hero-ticker
-        aria-hidden="true"
-      >
-        <div className={styles.tickerUnderlayTrack}>
-          {[0, 1].map((group) => (
-            <div
-              className={styles.tickerUnderlayGroup}
-              key={group}
-            >
-              {secondaryItems.map((item) => (
-                <span
-                  className={styles.underlayItem}
-                  key={`${group}-${item}`}
-                >
-                  {item}
-                  <span className={styles.underlayStar}>
-                    ✳
-                  </span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* MAIN BLACK TICKER */}
-
-      <div
-        className={styles.ticker}
-        data-hero-ticker
-        aria-hidden="true"
-      >
+      {/* SLANTED TICKER (PASSES BEHIND FOREGROUND ARCH) */}
+      <div className={styles.tiltedBanner} data-hero-ticker aria-hidden="true">
         <div className={styles.tickerTrack}>
-          {[0, 1].map((group) => (
-            <div
-              className={styles.tickerGroup}
-              key={group}
-            >
-              {categories.map((category) => (
-                <span
-                  className={styles.tickerItem}
-                  key={`${group}-${category}`}
-                >
-                  {category}
-
-                  <span className={styles.tickerStar}>
-                    ✳
-                  </span>
+          {[0, 1, 2, 3].map((group) => (
+            <div className={styles.tickerGroup} key={group}>
+              {tickerItems.map((item, index) => (
+                <span className={styles.tickerItem} key={`${group}-${index}`}>
+                  {item}
+                  <span className={styles.star}>✱</span>
                 </span>
               ))}
             </div>
@@ -231,10 +152,46 @@ export default function Hero() {
         </div>
       </div>
 
-      <span className={styles.srOnly}>
-        Shop jeans, T-shirts, hoodies, jackets,
-        sweatshirts and everyday essentials.
-      </span>
+      {/* IMAGERY COMPOSITION */}
+      <div className={styles.visuals} aria-hidden="true">
+        {/* WOMAN ARCH (BACKGROUND RIGHT) */}
+        <div className={styles.womanArch} data-hero-woman>
+          <Image
+            src="/hero/hero2.jpg"
+            alt="Woman seated in studio"
+            fill
+            priority
+            sizes="(max-width: 768px) 60vw, (max-width: 1200px) 45vw, 38vw"
+            className={styles.archImage}
+          />
+        </div>
+
+        {/* CIRCULAR BADGE OVERLAPPING WOMAN'S ARCH */}
+        <a
+          href="#shop"
+          className={styles.badge}
+          data-hero-badge
+          aria-label="Shop the look"
+        >
+          <span className={styles.badgeText}>
+            SHOP THE
+            <br />
+            LOOK ↗
+          </span>
+        </a>
+
+        {/* MAN ARCH (FOREGROUND CENTER-RIGHT WITH WHITE BORDER) */}
+        <div className={styles.manArch} data-hero-man>
+          <Image
+            src="/hero/hero1.jpg"
+            alt="Man seated on folding chair"
+            fill
+            priority
+            sizes="(max-width: 768px) 45vw, (max-width: 1200px) 30vw, 24vw"
+            className={styles.archImage}
+          />
+        </div>
+      </div>
     </section>
   );
 }
