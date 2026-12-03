@@ -9,19 +9,38 @@ import styles from "./Hero.module.css";
 gsap.registerPlugin(useGSAP);
 
 const tickerItems = [
+  "EVERYDAY ESSENTIALS",
   "JACKETS",
   "SWEATSHIRTS",
   "JEANS",
   "T-SHIRTS",
   "HOODIES",
-  "EVERYDAY ESSENTIALS",
 ];
+
+function TickerGroup({ groupKey }: { groupKey: number }) {
+  return (
+    <div className={styles.tickerGroup}>
+      {tickerItems.map((item, index) => (
+        <span className={styles.tickerItem} key={`${groupKey}-${index}`}>
+          <span>{item}</span>
+          <span className={styles.bullet} aria-hidden="true">
+            •
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement | null>(null);
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+      }
+
       const timeline = gsap.timeline({
         defaults: {
           ease: "power3.out",
@@ -30,74 +49,61 @@ export default function Hero() {
 
       timeline
         .from("[data-hero-kicker]", {
-          y: 20,
+          y: 18,
           autoAlpha: 0,
-          duration: 0.6,
+          duration: 0.55,
+          clearProps: "transform,opacity",
         })
         .from(
           "[data-hero-line]",
           {
-            y: 55,
+            y: 48,
             autoAlpha: 0,
-            duration: 0.8,
+            duration: 0.75,
             stagger: 0.12,
+            clearProps: "transform,opacity",
           },
           "-=0.3"
         )
         .from(
           "[data-hero-description]",
           {
-            y: 20,
+            y: 18,
             autoAlpha: 0,
-            duration: 0.6,
+            duration: 0.55,
+            clearProps: "transform,opacity",
           },
-          "-=0.3"
+          "-=0.35"
         )
         .from(
           "[data-hero-actions]",
           {
-            y: 20,
+            y: 18,
             autoAlpha: 0,
-            duration: 0.6,
+            duration: 0.55,
+            clearProps: "transform,opacity",
           },
-          "-=0.3"
+          "-=0.35"
         )
         .from(
-          "[data-hero-woman]",
+          "[data-hero-visual]",
           {
-            y: 50,
-            autoAlpha: 0,
-            duration: 1,
-          },
-          "-=0.7"
-        )
-        .from(
-          "[data-hero-badge]",
-          {
-            scale: 0.6,
-            autoAlpha: 0,
-            duration: 0.6,
-            ease: "back.out(1.7)",
-          },
-          "-=0.45"
-        )
-        .from(
-          "[data-hero-man]",
-          {
-            y: 60,
+            scale: 1.03,
             autoAlpha: 0,
             duration: 0.9,
+            clearProps: "transform,opacity",
           },
-          "-=0.5"
+          0.1
         )
         .from(
           "[data-hero-ticker]",
           {
-            x: -60,
+            y: 16,
             autoAlpha: 0,
-            duration: 0.7,
+            duration: 0.55,
+            clearProps: "transform,opacity",
           },
-          "-=0.4"
+          "-=0.45"
         );
     },
     { scope: heroRef }
@@ -109,6 +115,21 @@ export default function Hero() {
       className={styles.hero}
       aria-labelledby="hero-title"
     >
+      {/* LEFT PANEL BACKGROUND */}
+      <div className={styles.leftPanel} aria-hidden="true" />
+
+      {/* RIGHT PHOTOGRAPHY PANEL */}
+      <div className={styles.rightPanel} data-hero-visual>
+        <Image
+          src="/hero/main7.png"
+          alt="Male and female models wearing ATTIRE monochrome essentials"
+          fill
+          preload
+          sizes="(max-width: 899px) 100vw, 44vw"
+          className={styles.heroImage}
+        />
+      </div>
+
       {/* LEFT CONTENT */}
       <div className={styles.copy}>
         <p className={styles.kicker} data-hero-kicker>
@@ -117,7 +138,9 @@ export default function Hero() {
 
         <h1 id="hero-title" className={styles.headline}>
           <span data-hero-line>MADE TO</span>
-          <span data-hero-line>STAND OUT</span>
+          <span data-hero-line className={styles.overlapLine}>
+            STAND OUT
+          </span>
         </h1>
 
         <p className={styles.description} data-hero-description>
@@ -136,60 +159,17 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* SLANTED TICKER (PASSES BEHIND FOREGROUND ARCH) */}
-      <div className={styles.tiltedBanner} data-hero-ticker aria-hidden="true">
+      {/* HORIZONTAL MARQUEE (BOTTOM OF LEFT PANEL) */}
+      <div className={styles.ticker} data-hero-ticker aria-hidden="true">
         <div className={styles.tickerTrack}>
-          {[0, 1, 2, 3].map((group) => (
-            <div className={styles.tickerGroup} key={group}>
-              {tickerItems.map((item, index) => (
-                <span className={styles.tickerItem} key={`${group}-${index}`}>
-                  {item}
-                  <span className={styles.star}>✱</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* IMAGERY COMPOSITION */}
-      <div className={styles.visuals} aria-hidden="true">
-        {/* WOMAN ARCH (BACKGROUND RIGHT) */}
-        <div className={styles.womanArch} data-hero-woman>
-          <Image
-            src="/hero/hero2.jpg"
-            alt="Woman seated in studio"
-            fill
-            priority
-            sizes="(max-width: 768px) 60vw, (max-width: 1200px) 45vw, 38vw"
-            className={styles.archImage}
-          />
-        </div>
-
-        {/* CIRCULAR BADGE OVERLAPPING WOMAN'S ARCH */}
-        <a
-          href="#shop"
-          className={styles.badge}
-          data-hero-badge
-          aria-label="Shop the look"
-        >
-          <span className={styles.badgeText}>
-            SHOP THE
-            <br />
-            LOOK ↗
-          </span>
-        </a>
-
-        {/* MAN ARCH (FOREGROUND CENTER-RIGHT WITH WHITE BORDER) */}
-        <div className={styles.manArch} data-hero-man>
-          <Image
-            src="/hero/hero1.jpg"
-            alt="Man seated on folding chair"
-            fill
-            priority
-            sizes="(max-width: 768px) 45vw, (max-width: 1200px) 30vw, 24vw"
-            className={styles.archImage}
-          />
+          <div className={styles.tickerHalf}>
+            <TickerGroup groupKey={0} />
+            <TickerGroup groupKey={1} />
+          </div>
+          <div className={styles.tickerHalf}>
+            <TickerGroup groupKey={2} />
+            <TickerGroup groupKey={3} />
+          </div>
         </div>
       </div>
     </section>

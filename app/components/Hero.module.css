@@ -1,15 +1,18 @@
 /* ================================= */
-/* HERO SECTION */
+/* HERO SECTION — SPLIT EDITORIAL    */
 /* ================================= */
 
 .hero {
   position: relative;
   isolation: isolate;
 
+  display: grid;
+  grid-template-columns: 56% 44%;
+  grid-template-rows: 1fr auto;
+
   width: 100%;
-  height: calc(100svh - 72px);
-  min-height: 680px;
-  max-height: 960px;
+  height: 100svh;
+  min-height: 640px;
 
   overflow: hidden;
 
@@ -17,25 +20,50 @@
   color: #000000;
 }
 
+.leftPanel {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  background: #ECEAE7;
+}
+
 /* ================================= */
-/* LEFT CONTENT */
+/* RIGHT PHOTOGRAPHY PANEL           */
 /* ================================= */
 
+.rightPanel {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: 81% center;
+}
+
+/* ================================= */
+/* LEFT CONTENT                      */
+/* ================================= */
+
+/* No z-index on .copy so .headline can blend directly with .leftPanel and .rightPanel */
 .copy {
-  position: absolute;
-  z-index: 30;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
 
-  top: 48%;
-  left: clamp(32px, 6vw, 92px);
-
-  width: clamp(380px, 46vw, 620px);
+  padding: 72px 0 16px 10%;
   max-width: 100%;
-
-  transform: translateY(-50%);
 }
 
 .kicker {
-  margin: 0 0 24px;
+  margin: 0 0 22px;
 
   color: #111111;
 
@@ -67,21 +95,29 @@
     "Haettenschweiler",
     sans-serif-condensed,
     sans-serif;
-  font-size: clamp(4.4rem, 8.4vw, 8.8rem);
+  font-size: clamp(3.6rem, 9.6vw, 9.2rem);
   font-weight: 900;
   line-height: 0.88;
   letter-spacing: -0.015em;
   text-transform: uppercase;
-  color: #000000;
+
+  color: #131518;
 }
 
 .headline span {
   display: block;
+  width: max-content;
   white-space: nowrap;
 }
 
+.overlapLine {
+  position: relative;
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
 .description {
-  margin: 28px 0 34px;
+  margin: 26px 0 32px;
 
   color: #222222;
 
@@ -92,13 +128,13 @@
     "Playfair Display",
     serif;
   font-style: italic;
-  font-size: clamp(1.15rem, 1.45vw, 1.38rem);
+  font-size: clamp(1.1rem, 1.4vw, 1.35rem);
   font-weight: 400;
   line-height: 1.45;
 }
 
 /* ================================= */
-/* CTA BUTTON */
+/* CTA BUTTON                        */
 /* ================================= */
 
 .actions {
@@ -146,23 +182,19 @@
 }
 
 /* ================================= */
-/* SLANTED TICKER (BOTTOM LEFT) */
+/* HORIZONTAL MARQUEE (BOTTOM LEFT)  */
 /* ================================= */
 
-.tiltedBanner {
-  position: absolute;
-  bottom: 30px;
-  left: -20px;
-  z-index: 10;
+.ticker {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
 
-  width: clamp(480px, 56vw, 760px);
+  width: 100%;
   height: 46px;
 
   background: #000000;
   color: #ffffff;
-
-  transform: rotate(-3.5deg);
-  transform-origin: left bottom;
 
   overflow: hidden;
 
@@ -175,16 +207,22 @@
 .tickerTrack {
   display: flex;
   width: max-content;
-  animation: marquee 24s linear infinite;
+  animation: marquee 28s linear infinite;
   will-change: transform;
+}
+
+.tickerHalf {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 @keyframes marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -193,6 +231,7 @@
   align-items: center;
   gap: 18px;
   padding-right: 18px;
+  flex-shrink: 0;
 }
 
 .tickerItem {
@@ -206,226 +245,133 @@
     "Segoe UI",
     Roboto,
     sans-serif;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ffffff;
 }
 
-.star {
-  font-size: 13px;
+.bullet {
+  font-size: 12px;
   opacity: 0.9;
 }
 
-/* ================================= */
-/* IMAGERY COMPOSITION (RIGHT) */
-/* ================================= */
-
-.visuals {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-
-  width: 58%;
-  pointer-events: none;
-
-  z-index: 15;
-}
-
-/* WOMAN ARCH (BACKGROUND / RIGHT) */
-.womanArch {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-
-  width: clamp(340px, 36vw, 530px);
-  height: 89%;
-
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
-
-  overflow: hidden;
-
-  background: #d4d0cc;
-  z-index: 12;
-}
-
-/* CIRCULAR BADGE */
-.badge {
-  position: absolute;
-  z-index: 25;
-  pointer-events: auto;
-
-  right: clamp(280px, 30.5vw, 450px);
-  top: clamp(90px, 14.5vh, 150px);
-
-  width: clamp(96px, 9vw, 114px);
-  height: clamp(96px, 9vw, 114px);
-
-  border-radius: 50%;
-  background: #ffffff;
-  color: #000000;
-
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  text-decoration: none;
-
-  transition: transform 250ms ease;
-  cursor: pointer;
-}
-
-.badge:hover {
-  transform: scale(1.07);
-}
-
-.badgeText {
-  font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
-  font-size: clamp(10.5px, 0.88vw, 12px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-  text-transform: uppercase;
-  color: #000000;
-}
-
-/* MAN ARCH (FOREGROUND / CENTER-RIGHT) */
-.manArch {
-  position: absolute;
-  bottom: 0;
-  right: clamp(170px, 19.5vw, 290px);
-
-  width: clamp(200px, 20.5vw, 285px);
-  height: 59%;
-
-  border-top-left-radius: 9999px;
-  border-top-right-radius: 9999px;
-
-  border: 4.5px solid #ffffff;
-  border-bottom: none;
-
-  overflow: hidden;
-
-  background: #d4d0cc;
-  z-index: 20;
-}
-
-.archImage {
-  object-fit: cover;
-  object-position: center top;
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+  }
 }
 
 /* ================================= */
-/* RESPONSIVE DESIGN */
+/* TABLET SPLIT ADJUSTMENTS          */
 /* ================================= */
 
-@media (max-width: 1023px) {
+@media (min-width: 900px) and (max-width: 1199px) {
   .hero {
-    height: auto;
-    min-height: 100svh;
-    padding-bottom: 40px;
+    grid-template-columns: 54% 46%;
   }
 
   .copy {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    padding: 32px 28px 20px;
+    padding: 72px 0 16px 8%;
   }
 
   .headline {
-    font-size: clamp(3.6rem, 10vw, 5.5rem);
+    font-size: clamp(3.4rem, 9.2vw, 7.2rem);
   }
 
-  .visuals {
-    position: relative;
-    width: 100%;
-    height: 520px;
-    margin-top: 20px;
-  }
-
-  .womanArch {
-    width: clamp(280px, 46vw, 380px);
-    height: 95%;
-  }
-
-  .manArch {
-    right: clamp(140px, 24vw, 220px);
-    width: clamp(170px, 26vw, 220px);
-    height: 64%;
-  }
-
-  .badge {
-    right: clamp(240px, 38vw, 320px);
-    top: 70px;
-    width: 90px;
-    height: 90px;
-  }
-
-  .tiltedBanner {
-    width: 100%;
-    left: 0;
-    bottom: 15px;
-    transform: rotate(-2.5deg);
+  .heroImage {
+    object-position: 79% center;
   }
 }
 
-@media (max-width: 640px) {
+/* Prevent extreme tall portrait tablet aspect ratios from slicing models */
+@media (min-width: 900px) and (max-aspect-ratio: 9/10) {
+  .hero {
+    height: min(100svh, 760px);
+    min-height: 600px;
+  }
+}
+
+/* ================================= */
+/* MOBILE / NARROW STACKED LAYOUT    */
+/* ================================= */
+
+@media (max-width: 899px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+
+    height: auto;
+    min-height: 0;
+  }
+
+  .leftPanel {
+    display: none;
+  }
+
   .copy {
-    padding: 24px 20px 16px;
+    order: 1;
+    width: 100%;
+    padding: 96px 24px 32px;
   }
 
   .kicker {
     font-size: 11px;
     letter-spacing: 0.22em;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .headline {
-    font-size: clamp(3rem, 14vw, 4.2rem);
+    font-size: clamp(2.85rem, 12.5vw, 4.75rem);
+    color: #000000;
+  }
+
+  .overlapLine {
+    color: #000000;
+    mix-blend-mode: normal;
+  }
+
+  .headline span {
+    width: auto;
+    max-width: 100%;
   }
 
   .description {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     margin: 20px 0 26px;
   }
 
-  .visuals {
-    height: 420px;
+  .ticker {
+    order: 2;
+    width: 100%;
+    height: 42px;
   }
 
-  .womanArch {
-    width: 240px;
-    height: 92%;
+  .rightPanel {
+    order: 3;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
+    max-height: 480px;
+    height: auto;
   }
 
-  .manArch {
-    right: 110px;
-    width: 150px;
-    height: 60%;
-    border-width: 3.5px;
+  .heroImage {
+    object-position: 88% center;
+  }
+}
+
+@media (max-width: 480px) {
+  .copy {
+    padding: 88px 20px 28px;
   }
 
-  .badge {
-    right: 180px;
-    top: 50px;
-    width: 78px;
-    height: 78px;
+  .headline {
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
   }
 
-  .badgeText {
-    font-size: 9px;
+  .cta {
+    padding: 14px 26px;
   }
 }
