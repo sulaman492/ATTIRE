@@ -23,6 +23,7 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+
   const scrolled = useSyncExternalStore(
     subscribeScroll,
     getScrolledSnapshot,
@@ -78,7 +79,7 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* CENTER: Typography Logo (centered within left 56% panel on split hero) */}
+        {/* CENTER: Logo */}
         <TransitionLink
           href="/"
           aria-label="ATTIRE home"
@@ -132,7 +133,7 @@ export default function Navbar() {
             </svg>
           </button>
 
-          {/* Shopping bag */}
+          {/* Shopping Bag */}
           <TransitionLink
             href="/cart"
             aria-label="Shopping bag"
@@ -203,6 +204,15 @@ export default function Navbar() {
                 {item.label}
               </a>
             ))}
+
+            {/* Login */}
+            <TransitionLink
+              href="/login"
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-black/10 py-3.5 text-sm font-semibold text-black transition-colors hover:text-black/60"
+            >
+              Login / My Account →
+            </TransitionLink>
           </div>
         </div>
       )}
